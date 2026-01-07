@@ -1,0 +1,20 @@
+<h2> Gestion des categories </h2>
+<div class="form">
+<input [(ngModel)]="categoryName" name="categoryName" placeholder="Nom de la categorie">
+
+@if(editId==null){
+<button (click)="addCategory()">Ajouter</button>
+}
+@if(editId!==null){
+    <button (click)="updateCategory()">Modifier</button>
+}
+</div>
+<h3>Listes of categories</h3>
+@for(cat of categories; track cat.id){
+    <div class="category-item">
+        {{cat.nameCat}}
+        <button (click)="editCategory(cat)">Edit </button>
+         <button (click)="deleteCategory(cat.id)">Delete </button>
+    </div>
+
+}

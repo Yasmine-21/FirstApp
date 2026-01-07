@@ -48,7 +48,8 @@ updateCategory(){
  }
 
     deleteCategory(id:number): void{
-      this.service.delete(id).subscribe(() => this.loadCategories());
+      this.service.delete(id).subscribe(() =>
+         this.loadCategories());
     }
 
  

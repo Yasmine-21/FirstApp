@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class CategoryService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8080/categories';
+  private baseUrl = 'http://localhost:8082/categories';
 
   getAll(): Observable<any[]> {
     return this.http.get<any[]>(this.baseUrl);
@@ -22,6 +22,6 @@ export class CategoryService {
   }
 
   delete(id: number): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/${id}`);
+    return this.http.delete(`${this.baseUrl}/${id}`); 
   }
 }

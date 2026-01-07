@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h3>Gestion des Produits</h3>
+
+  <form (ngSubmit)="saveProduct()" class="card card-body mb-4">
+    <input type="text" class="form-control mb-2" placeholder="Nom produit"
+           [(ngModel)]="product.name" name="name" required>
+    <input type="number" class="form-control mb-2" placeholder="Prix"
+           [(ngModel)]="product.price" name="price" required>
+
+    <select class="form-select mb-2" [(ngModel)]="product.category.id" name="category" required>
+      <option value="0" disabled>-- Choisir une catégorie --</option>
+      @for (cat of categories; track cat.id) {
+        <option [value]="cat.id">{{ cat.nameCat }}</option>
+      }
+    </select>
+
+    <button class="btn btn-success">{{ isEdit ? 'Modifier' : 'Ajouter' }}</button>
+  </form>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Catégorie</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p.id) {
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ p.price }} DT</td>
+          <td>{{ p.category.nameCat }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editProduct(p)">Modifier</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteProduct(p.id)">Supprimer</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

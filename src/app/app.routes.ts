@@ -1,3 +1,10 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { ProductComponent } from './product-component/product-component';
+import { CategoryComponent } from './category-component/category-component';
+
+export const routes: Routes = [
+  { path: 'categories', component: CategoryComponent},
+  { path: 'products', component: ProductComponent },
+  { path: '', redirectTo: 'categories', pathMatch: 'full' }
+];
